@@ -1,0 +1,86 @@
+{
+  "name": "demo-ubq",
+  "version": "1.0.0",
+  "description": "Ubiquity demo page for organizations.",
+  "main": "build/index.ts",
+  "author": "Ubiquity DAO",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.10.0",
+    "bun": ">=1.0.0"
+  },
+  "scripts": {
+    "start": "bun run generate && bun build/esbuild-server.ts",
+    "build": "bun run generate && bun build/esbuild-build.ts",
+    "generate": "bun run build/transform-yaml.ts",
+    "format": "run-s format:lint format:prettier format:cspell",
+    "format:lint": "eslint --fix .",
+    "format:prettier": "prettier --write .",
+    "format:cspell": "cspell **/*",
+    "knip": "knip",
+    "knip-ci": "knip --no-exit-code --reporter json",
+    "prepare": "husky install",
+    "postinstall": "git submodule update --init --recursive"
+  },
+  "keywords": [
+    "typescript",
+    "template",
+    "dao",
+    "ubiquity",
+    "open-source"
+  ],
+  "dependencies": {
+    "@ethersproject/providers": "^5.7.2",
+    "@octokit/core": "^5.1.0",
+    "@octokit/plugin-create-or-update-text-file": "^4.0.1",
+    "@octokit/rest": "^20.0.2",
+    "@openzeppelin/contracts": "^5.4.0",
+    "@supabase/supabase-js": "2.39.7",
+    "@types/libsodium-wrappers": "^0.7.13",
+    "@uniswap/permit2-sdk": "^1.2.0",
+    "dotenv": "^16.4.4",
+    "esbuild-plugin-yaml": "^0.0.1",
+    "ethers": "^5.7.2",
+    "libsodium-wrappers": "^0.7.13",
+    "yaml": "^2.3.4"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^18.6.1",
+    "@commitlint/config-conventional": "^18.6.2",
+    "@cspell/dict-node": "^4.0.3",
+    "@cspell/dict-software-terms": "^3.3.18",
+    "@cspell/dict-typescript": "^3.1.2",
+    "@types/adm-zip": "0.5.5",
+    "@types/node": "^20.11.19",
+    "@typescript-eslint/eslint-plugin": "^7.0.1",
+    "@typescript-eslint/parser": "^7.0.1",
+    "adm-zip": "0.5.10",
+    "cspell": "^8.4.0",
+    "esbuild": "^0.24.2",
+    "esbuild-yaml": "^1.3.0",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.1.3",
+    "eslint-plugin-sonarjs": "^0.24.0",
+    "husky": "^9.1.7",
+    "knip": "^5.0.1",
+    "lint-staged": "^15.2.2",
+    "npm-run-all": "^4.1.5",
+    "prettier": "^3.2.5",
+    "typescript": "^5.3.3"
+  },
+  "lint-staged": {
+    "*.ts": [
+      "prettier --write",
+      "eslint --fix"
+    ],
+    "src/**.{ts,json}": [
+      "cspell"
+    ]
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  }
+}

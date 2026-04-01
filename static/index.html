@@ -1,0 +1,168 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="256x256" />
+
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="style/style.css" />
+    <link rel="stylesheet" href="style/inverted-style.css" />
+    <link rel="stylesheet" href="style/special.css" />
+    <link rel="stylesheet" href="style/logger.css" />
+
+    <link rel="apple-touch-icon" href="/icon-512x512.png" />
+    <link rel="canonical" href="https://demo.ubq.fi" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="description" content="A tool to help you set up your instance of UbiquityOS." />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000410" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f0f0f0" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@UbiquityDAO" />
+    <meta name="twitter:description" content="A tool to help you set up your instance of UbiquityOS." />
+    <meta name="twitter:title" content="Demo | UbiquityOS" />
+    <meta property="og:description" content="A tool to help you set up your instance of UbiquityOS." />
+    <meta property="og:site_name" content="Demo | UbiquityOS" />
+    <meta property="og:title" content="Demo | UbiquityOS" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://demo.ubq.fi" />
+    <meta property="twitter:domain" content="demo.ubq.fi" />
+    <meta property="twitter:url" content="https://demo.ubq.fi" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no" />
+    <link rel="manifest" href="dist/manifest.json" />
+    <title>Demo | UbiquityOS</title>
+  </head>
+  <body>
+    <background>
+      <div class="gradient"></div>
+      <div class="gradient"></div>
+      <div id="grid"></div>
+      <div id="loggerWrap"><pre id="logger"></pre></div>
+    </background>
+    <main>
+      <div class="explanation">
+        <h2>Setting Up Your UbiquityOS Demo Environment</h2>
+        <p>Welcome! This tool will help you set up a demo environment for UbiquityOS. Here's what will happen:</p>
+        <ol>
+          <li
+            ><strong>GitHub Login:</strong> First, you'll need to log in with GitHub. We'll only request the minimum permissions (public_repo scope) needed to
+            create and manage a demo repository.</li
+          >
+          <li
+            ><strong>Automatic Setup:</strong> We'll create a public demo repository in your GitHub account and configure it with all necessary UbiquityOS
+            settings.</li
+          >
+          <li
+            ><strong>Interactive Demo:</strong> Install the UbiquityOS app to your repository and start the interactive demo through a GitHub issue. Our AI
+            assistant will guide you through the features.</li
+          >
+        </ol>
+        <p>Don't worry - everything is isolated and secure:</p>
+        <ul>
+          <li>The demo runs in its own repository</li>
+          <li>You can delete the repository at any time</li>
+        </ul>
+      </div>
+
+      <div class="controls">
+        <div id="github-login" class="login">
+          <button type="button" id="github-login-button">
+            <span>
+              <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 98">
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"
+                />
+              </svg>
+            </span>
+            <span>Login With GitHub</span>
+          </button>
+        </div>
+        <div id="install">
+          <a href="https://github.com/apps/ubiquity-os" target="_blank" class="install-button"
+            ><button type="button" id="installButton"
+              ><span
+                ><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                  <path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"></path></svg></span
+              ><span>Install App to <span id="repo-name">Repo</span></span></button
+            ></a
+          ></div
+        >
+        <div id="first-issue">
+          <a id="first-issue-link" target="_blank" class="first-issue-button">
+            <button type="button" id="firstIssueButton">
+              <span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" class="logo">
+                  <path
+                    d="M320-273v-414q0-17 12-28.5t28-11.5q5 0 10.5 1.5T381-721l326 207q9 6 13.5 15t4.5 19q0 10-4.5 19T707-446L381-239q-5 3-10.5 4.5T360-233q-16 0-28-11.5T320-273Zm80-207Zm0 134 210-134-210-134v268Z"
+                  />
+                </svg>
+              </span>
+              <span>Start Demo</span>
+            </button>
+          </a>
+        </div>
+      </div>
+
+      <div class="inputs" style="display: none">
+        <select id="chainId">
+          <option value="100" selected>Gnosis</option>
+        </select>
+        <input type="hidden" id="walletPrivateKey" value="0000000000000000000000000000000000000000000000000000000000000000" />
+        <select id="orgName" disabled></select>
+        <input type="hidden" id="allowance" value="100000" />
+      </div>
+    </main>
+
+    <div id="toolbar" class="toolbar" data-authenticated="false">
+      <div id="branding">
+        <svg class="logo" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M90.2449 26.0946C90.2449 24.6236 89.4133 23.2165 88.134 22.449L50.2014 0.575616C49.5617 0.191872 48.8581 0 48.0905 0C47.3868 0 46.6192 0.191872 45.9795 0.575616L8.11092 22.449C6.83157 23.2165 6 24.5596 6 26.0946V69.9054C6 71.3764 6.83157 72.7835 8.11092 73.551L46.0435 95.4244C47.3229 96.1919 48.922 96.1919 50.2014 95.4244L88.134 73.551C89.4133 72.7835 90.2449 71.4404 90.2449 69.9054V26.0946ZM82.6328 66.068C82.6328 67.7948 81.7373 69.3937 80.266 70.2252L50.4573 87.8135C49.7536 88.2612 48.922 88.453 48.0905 88.453C47.2589 88.453 46.4913 88.2612 45.7237 87.8135L15.9149 70.2252C14.4437 69.3937 13.5481 67.7948 13.5481 66.068V34.4091C13.5481 33.6416 13.9319 32.8741 14.6356 32.4903C15.3392 32.1066 16.1068 32.1066 16.8105 32.4903L21.9279 35.4963C23.1432 36.1999 23.8469 37.6069 24.7424 39.2059C24.9343 39.5256 25.0622 39.8454 25.2541 40.1013C27.493 44.1306 28.5804 48.4157 29.6039 52.573C31.5229 60.1839 33.442 68.0506 43.229 70.6089C46.4273 71.4404 49.8815 71.4404 53.0799 70.6089C62.8029 68.0506 64.7859 60.1839 66.7049 52.573C67.7284 48.4157 68.8159 44.1306 71.0547 40.1013C71.2466 39.7815 71.3746 39.4617 71.5665 39.2059C72.398 37.6069 73.1656 36.2638 74.381 35.4963L79.4984 32.4903C80.1381 32.1066 80.9696 32.1066 81.6733 32.4903C82.3769 32.8741 82.7607 33.5776 82.7607 34.4091V66.068H82.6328ZM45.8516 8.57029C47.2589 7.73884 48.986 7.73884 50.3933 8.57029L76.1721 23.8561C76.8118 24.2398 77.1956 24.4957 77.1956 25.2632C77.1956 26.0306 76.8118 26.4783 76.1721 26.8621L71.2466 29.8041C69.0717 31.0833 67.9843 33.1299 67.0248 34.9847L66.9608 35.1126C66.8329 35.3684 66.7049 35.5603 66.577 35.8161C64.1462 40.1652 62.3552 44.7701 61.3317 48.8634C59.2847 56.7941 58.5171 62.0386 51.8645 63.7655C50.6492 64.0853 49.3698 64.2132 48.1544 64.2132C46.8751 64.2132 45.6597 64.0213 44.4443 63.7655C37.7917 62.0386 36.9602 56.7941 34.9772 48.7995C33.9537 44.7062 32.1626 40.1013 29.7319 35.7522C29.6039 35.5603 29.476 35.3045 29.3481 35.1126L29.2841 34.9207C28.3246 33.1299 27.1732 31.0193 25.0622 29.7402L20.1368 26.7981C19.4971 26.4144 19.1133 25.9667 19.1133 25.1992C19.1133 24.4317 19.4971 24.1759 20.1368 23.7921L45.8516 8.57029Z"
+          />
+        </svg>
+
+        <span>UbiquityOS | Demo</span>
+      </div>
+      <div id="authentication"></div>
+    </div>
+    <div id="preview-modal" class="preview">
+      <div class="preview-content">
+        <div class="preview-header">
+          <button class="close-preview">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+              <path d="m336-280-56-56 144-144-144-143 56-56 144 144 143-144 56 56-144 143 144 144-56 56-143-144-144 144Z" />
+            </svg>
+          </button>
+          <a id="preview-title-anchor" target="_blank">
+            <h1 id="preview-title"></h1>
+            <span class="error">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#808080">
+                <path
+                  d="M109-120q-11 0-20-5.5T75-140q-5-9-5.5-19.5T75-180l370-640q6-10 15.5-15t19.5-5q10 0 19.5 5t15.5 15l370 640q6 10 5.5 20.5T885-140q-5 9-14 14.5t-20 5.5H109Zm69-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm0-120q17 0 28.5-11.5T520-400v-120q0-17-11.5-28.5T480-560q-17 0-28.5 11.5T440-520v120q0 17 11.5 28.5T480-360Zm0-100Z"
+                />
+              </svg>
+            </span>
+            <span class="open-new-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                <path
+                  d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z"
+                />
+              </svg>
+            </span>
+          </a>
+        </div>
+        <div class="preview-body">
+          <div id="preview-body-inner" class="preview-body-inner"></div>
+        </div>
+      </div>
+    </div>
+    <div id="bottom-right">
+      <a href="#" id="git-revision" target="_blank"></a>
+    </div>
+    <script src="/dist/scripts/logger.js" type="application/javascript"></script>
+    <script src="/dist/scripts/demo/demo.js" type="application/javascript"></script>
+  </body>
+</html>
